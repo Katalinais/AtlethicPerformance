@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+/* Paleta de marca M — ajustar aquí cuando el cliente entregue colores oficiales */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #f5f4f1; /* fondo */
+  --ink-2: #ffffff; /* superficies */
+  --ink-3: #ebeae5; /* rellenos suaves */
+  --line: #dedcd5;
+  --muted: #83817a;
+  --paper: #14130f; /* texto / negro de marca */
+  --brand: #c81e2c; /* rojo del logo — reservado para progreso y "ahora" */
+  --brand-2: #a4171f;
+  --ok: #2f7d5a;
+  --cut: 16px;
+  --cut-sm: 9px;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-ok: var(--ok);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-barlow);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display {
+  font-family: var(--font-barlow), system-ui, sans-serif;
+  letter-spacing: 0.005em;
+}
+
+/* Rótulo pequeño de sección: el único lugar donde usamos versalitas de forma sistemática. */
+.kicker {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* La esquina cortada retoma el trazo diagonal del isotipo — nuestra única "forma" de marca,
+   usada en vez de bordes redondeados genéricos. */
+.corner-cut {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%
+  );
+}
+.corner-cut-sm {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--cut-sm)) 0,
+    100% var(--cut-sm),
+    100% 100%,
+    0 100%
+  );
+}
+.corner-cut-b {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+.pb-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.5rem);
 }
