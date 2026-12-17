@@ -42,7 +42,7 @@ export default function Historial() {
       </div>
 
       {mode === "compare" ? (
-        <div className="space-y-4">
+        <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
           <div className="grid grid-cols-2 gap-3">
             <Photo
               tone={first.tone}
@@ -55,38 +55,40 @@ export default function Historial() {
               className="aspect-[3/4]"
             />
           </div>
-          <Card cut={false} className="divide-y divide-line !p-0">
-            {rows.map(([label, key, unit]) => {
-              const d = last[key] - first[key];
-              return (
-                <div
-                  key={key}
-                  className="flex items-center justify-between px-4 py-3 text-sm"
-                >
-                  <span className="text-muted">{label}</span>
-                  <span>
-                    {first[key]} → <b>{last[key]}</b> {unit}
-                  </span>
-                  <span
-                    className={`w-16 text-right font-semibold ${d === 0 ? "text-muted" : "text-ok"}`}
+          <div className="space-y-4">
+            <Card cut={false} className="divide-y divide-line !p-0">
+              {rows.map(([label, key, unit]) => {
+                const d = last[key] - first[key];
+                return (
+                  <div
+                    key={key}
+                    className="flex items-center justify-between px-4 py-3 text-sm"
                   >
-                    {d > 0 ? "+" : ""}
-                    {d.toFixed(1)}
-                  </span>
-                </div>
-              );
-            })}
-          </Card>
-          <Card>
-            <p className="kicker mb-2">Evolución del peso</p>
-            <Sparkline
-              data={measurements.map((m) => m.weight)}
-              className="h-20 w-full"
-            />
-          </Card>
+                    <span className="text-muted">{label}</span>
+                    <span>
+                      {first[key]} → <b>{last[key]}</b> {unit}
+                    </span>
+                    <span
+                      className={`w-16 text-right font-semibold ${d === 0 ? "text-muted" : "text-ok"}`}
+                    >
+                      {d > 0 ? "+" : ""}
+                      {d.toFixed(1)}
+                    </span>
+                  </div>
+                );
+              })}
+            </Card>
+            <Card>
+              <p className="kicker mb-2">Evolución del peso</p>
+              <Sparkline
+                data={measurements.map((m) => m.weight)}
+                className="h-20 w-full"
+              />
+            </Card>
+          </div>
         </div>
       ) : (
-        <ol className="space-y-3">
+        <ol className="grid gap-3 lg:grid-cols-2">
           {[...measurements].reverse().map((m) => (
             <li key={m.id}>
               <Card cut={false} className="flex gap-3">

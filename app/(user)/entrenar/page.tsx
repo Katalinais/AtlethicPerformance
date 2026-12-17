@@ -102,7 +102,7 @@ export default function Entrenar() {
         </div>
         <Progress value={(done / all.length) * 100} />
       </div>
-      <div className="space-y-4">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
         {routine.exercises.map((e) => (
           <Card key={e.id}>
             <p className="font-semibold">{e.name}</p>

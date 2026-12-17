@@ -49,7 +49,7 @@ export default function NuevaMedida() {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} className="max-w-xl">
       <PageHeader
         title="Nueva medición"
         sub="Registra tus medidas de hoy"

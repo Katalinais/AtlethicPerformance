@@ -22,7 +22,7 @@ export default function Rutina() {
         title={routine.name}
         sub={`${routine.focus} · asignada por tu entrenador`}
       />
-      <div className="space-y-3">
+      <div className="grid gap-3 lg:grid-cols-2">
         {routine.exercises.map((e, i) => {
           const kg = loadFor(me.id, e);
           return (
@@ -50,7 +50,7 @@ export default function Rutina() {
           );
         })}
       </div>
-      <Button href="/entrenar" className="mt-6 w-full">
+      <Button href="/entrenar" className="mt-6 w-full lg:w-auto lg:px-10">
         Registrar entrenamiento
       </Button>
     </div>

@@ -310,6 +310,12 @@ export const fmtMonth = (iso: string) =>
     year: "numeric",
   });
 
+export const fmtShortDate = (iso: string) =>
+  new Date(iso + "T12:00:00").toLocaleDateString("es-CO", {
+    day: "numeric",
+    month: "short",
+  });
+
 export const fmtDate = (iso: string) =>
   new Date(iso + "T12:00:00").toLocaleDateString("es-CO", {
     day: "numeric",

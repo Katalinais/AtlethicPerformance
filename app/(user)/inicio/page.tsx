@@ -50,48 +50,50 @@ export default function Inicio() {
         </div>
       </Card>
 
-      <Link href="/medidas" className="block">
-        <Card>
-          <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-[15px] font-semibold">Última medición</h3>
-            <span className="text-xs text-muted">{fmtDate(last.date)}</span>
-          </div>
-          <div className="flex items-end gap-4">
-            <div className="grid flex-1 grid-cols-3 gap-2">
-              <Stat label="Peso" value={last.weight} unit="kg" />
-              <Stat label="Cintura" value={last.waist} unit="cm" />
-              <Stat label="Brazo" value={last.arm} unit="cm" />
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Link href="/medidas" className="block">
+          <Card className="h-full">
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-[15px] font-semibold">Última medición</h3>
+              <span className="text-xs text-muted">{fmtDate(last.date)}</span>
             </div>
-            <Sparkline
-              data={measurements.map((m) => m.weight)}
-              className="h-10 w-24"
-            />
-          </div>
-          <p className="mt-3 text-xs text-ok">
-            {diff > 0 ? "▲" : diff < 0 ? "▼" : "="} {Math.abs(diff).toFixed(1)}{" "}
-            kg desde el inicio
-          </p>
-        </Card>
-      </Link>
+            <div className="flex items-end gap-4">
+              <div className="grid flex-1 grid-cols-3 gap-2">
+                <Stat label="Peso" value={last.weight} unit="kg" />
+                <Stat label="Cintura" value={last.waist} unit="cm" />
+                <Stat label="Brazo" value={last.arm} unit="cm" />
+              </div>
+              <Sparkline
+                data={measurements.map((m) => m.weight)}
+                className="h-10 w-24"
+              />
+            </div>
+            <p className="mt-3 text-xs text-ok">
+              {diff > 0 ? "▲" : diff < 0 ? "▼" : "="}{" "}
+              {Math.abs(diff).toFixed(1)} kg desde el inicio
+            </p>
+          </Card>
+        </Link>
 
-      <Link href="/retos" className="block">
-        <Card>
-          <div className="mb-2 flex items-center justify-between">
-            <h3 className="text-[15px] font-semibold">Reto activo</h3>
-            <span className="text-xs text-muted">
-              Termina en {challenge.endsIn}
-            </span>
-          </div>
-          <p className="text-sm text-muted">{challenge.title}</p>
-          <Progress
-            value={(challenge.done / challenge.total) * 100}
-            className="mt-3"
-          />
-          <p className="mt-1.5 text-xs text-muted">
-            {challenge.done} de {challenge.total} sesiones
-          </p>
-        </Card>
-      </Link>
+        <Link href="/retos" className="block">
+          <Card className="h-full">
+            <div className="mb-2 flex items-center justify-between">
+              <h3 className="text-[15px] font-semibold">Reto activo</h3>
+              <span className="text-xs text-muted">
+                Termina en {challenge.endsIn}
+              </span>
+            </div>
+            <p className="text-sm text-muted">{challenge.title}</p>
+            <Progress
+              value={(challenge.done / challenge.total) * 100}
+              className="mt-3"
+            />
+            <p className="mt-1.5 text-xs text-muted">
+              {challenge.done} de {challenge.total} sesiones
+            </p>
+          </Card>
+        </Link>
+      </div>
     </div>
   );
 }

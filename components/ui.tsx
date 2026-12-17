@@ -238,13 +238,19 @@ export function Sparkline({
         vectorEffect="non-scaling-stroke"
         strokeLinejoin="round"
       />
+      {/* Línea de largo cero con punta redonda: se ve como un punto redondo
+          aunque el SVG se estire (un <circle> se deformaría en óvalo). */}
       {pts.map((p, i) => (
-        <circle
+        <line
           key={i}
-          cx={p.split(",")[0]}
-          cy={p.split(",")[1]}
-          r="1.6"
-          fill="var(--brand)"
+          x1={p.split(",")[0]}
+          y1={p.split(",")[1]}
+          x2={p.split(",")[0]}
+          y2={p.split(",")[1]}
+          stroke="var(--brand)"
+          strokeWidth="5"
+          strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
         />
       ))}
     </svg>

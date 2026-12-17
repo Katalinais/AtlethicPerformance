@@ -23,7 +23,7 @@ export default function Usuarios() {
         placeholder="Buscar usuario…"
         className="mb-4 h-12 w-full border border-line bg-ink-2 px-4 outline-none focus:border-paper"
       />
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {list.map((u) => (
           <Link key={u.id} href={`/entrenador/usuarios/${u.id}`}>
             <Card className="flex items-center gap-3 transition hover:bg-ink-3">

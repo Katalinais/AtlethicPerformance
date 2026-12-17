@@ -101,7 +101,7 @@ export function AppShell({
   }, [menu]);
 
   return (
-    <div className="mx-auto min-h-dvh max-w-md md:max-w-5xl md:pl-56">
+    <div className="mx-auto min-h-dvh max-w-md md:max-w-none md:pl-56">
       {/* Escritorio: menú lateral */}
       <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col border-r border-line bg-ink-2 p-4 md:flex">
         <Link href={items[0].href} className="mb-8 flex items-center gap-3">
@@ -192,7 +192,9 @@ export function AppShell({
           </>
         )}
       </div>
-      <main className="px-4 pb-28 pt-5 md:px-8 md:pb-10">{children}</main>
+      <main className="px-4 pb-28 pt-5 md:mx-auto md:max-w-6xl md:px-10 md:pb-10 md:pt-8">
+        {children}
+      </main>
       {/* Móvil: menú inferior */}
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ink-2 md:hidden">
         <div className="mx-auto flex max-w-md justify-around">
