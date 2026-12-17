@@ -7,7 +7,10 @@ export default function TrainerLayout({
   children: React.ReactNode;
 }) {
   return (
-    <AppShell items={trainerItems} badge="Entrenador">
+    <AppShell
+      items={trainerItems}
+      account={{ name: "Entrenador", role: "Cuenta de entrenador" }}
+    >
       {children}
     </AppShell>
   );

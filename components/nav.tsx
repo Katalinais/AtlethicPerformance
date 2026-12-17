@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
-import { Logo } from "./ui";
+import { useEffect, useState, type ReactNode } from "react";
+import { Avatar, Logo } from "./ui";
 
-type Item = { href: string; label: string; icon: ReactNode };
+// `profile`: en el celular va en el menú de perfil, no en la barra inferior.
+type Item = { href: string; label: string; icon: ReactNode; profile?: boolean };
 
 const ic = (d: string) => (
   <svg
@@ -37,6 +38,7 @@ export const userItems: Item[] = [
     href: "/medidas",
     label: "Medidas",
     icon: ic("M3 17l6-6 4 4 8-9M15 6h6v6"),
+    profile: true,
   },
   {
     href: "/calendario",
@@ -76,17 +78,28 @@ export const trainerItems: Item[] = [
 export function AppShell({
   items,
   children,
-  badge,
+  account,
 }: {
   items: Item[];
   children: ReactNode;
-  badge?: string;
+  account: { name: string; role: string };
 }) {
   const path = usePathname();
+  const [menu, setMenu] = useState(false);
   const active = (h: string) =>
     h === "/entrenador"
       ? path === h || path.startsWith("/entrenador/usuarios")
       : path === h || path.startsWith(h + "/");
+  const tabs = items.filter((i) => !i.profile);
+  const profileItems = items.filter((i) => i.profile);
+
+  useEffect(() => {
+    if (!menu) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenu(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [menu]);
+
   return (
     <div className="mx-auto min-h-dvh max-w-md md:max-w-5xl md:pl-56">
       {/* Escritorio: menú lateral */}
@@ -109,21 +122,81 @@ export function AppShell({
             </Link>
           ))}
         </nav>
-        <Link href="/" className="mt-auto text-xs text-muted hover:text-paper">
-          Cerrar sesión
-        </Link>
+        <div className="mt-auto flex items-center gap-2.5">
+          <Avatar name={account.name} size={32} />
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold">{account.name}</p>
+            <Link href="/" className="text-xs text-muted hover:text-paper">
+              Cerrar sesión
+            </Link>
+          </div>
+        </div>
       </aside>
-      <div className="flex items-center justify-between px-4 pt-4 md:hidden">
+
+      {/* Móvil: encabezado con menú de perfil */}
+      <div className="relative z-30 flex items-center justify-between px-4 pt-4 md:hidden">
         <Link href={items[0].href} className="flex items-center gap-2">
           <Logo size={24} />
         </Link>
-        {badge && <span className="kicker">{badge}</span>}
+        <button
+          onClick={() => setMenu(!menu)}
+          aria-label="Menú de perfil"
+          aria-expanded={menu}
+          aria-controls="menu-perfil"
+          className={`p-0.5 ${menu || profileItems.some((i) => active(i.href)) ? "outline outline-2 outline-brand" : ""}`}
+        >
+          <Avatar name={account.name} size={34} />
+        </button>
+        {menu && (
+          <>
+            <div
+              className="fixed inset-0 bg-black/20"
+              onClick={() => setMenu(false)}
+              aria-hidden
+            />
+            <div
+              id="menu-perfil"
+              className="corner-cut absolute right-4 top-full z-10 mt-2 w-60 bg-ink-2 shadow-lg"
+            >
+              <div className="flex items-center gap-3 border-b border-line p-4">
+                <Avatar name={account.name} size={40} />
+                <div className="min-w-0">
+                  <p className="truncate font-semibold">{account.name}</p>
+                  <p className="kicker">{account.role}</p>
+                </div>
+              </div>
+              <nav className="py-1">
+                {profileItems.map((i) => (
+                  <Link
+                    key={i.href}
+                    href={i.href}
+                    onClick={() => setMenu(false)}
+                    className={`flex items-center gap-3 px-4 py-3 text-sm hover:bg-ink-3 ${active(i.href) ? "font-semibold text-paper" : ""}`}
+                  >
+                    {i.icon}
+                    {i.label}
+                  </Link>
+                ))}
+                <Link
+                  href="/"
+                  onClick={() => setMenu(false)}
+                  className="flex items-center gap-3 px-4 py-3 text-sm text-brand hover:bg-ink-3"
+                >
+                  {ic(
+                    "M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l-4-4 4-4M6 12h10",
+                  )}
+                  Cerrar sesión
+                </Link>
+              </nav>
+            </div>
+          </>
+        )}
       </div>
       <main className="px-4 pb-28 pt-5 md:px-8 md:pb-10">{children}</main>
       {/* Móvil: menú inferior */}
       <nav className="pb-safe fixed inset-x-0 bottom-0 z-20 border-t border-line bg-ink-2 md:hidden">
         <div className="mx-auto flex max-w-md justify-around">
-          {items.map((i) => (
+          {tabs.map((i) => (
             <Link
               key={i.href}
               href={i.href}
