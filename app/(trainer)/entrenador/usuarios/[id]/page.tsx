@@ -11,7 +11,7 @@ import {
   Sparkline,
   Stat,
 } from "@/components/ui";
-import { fmtDate } from "@/lib/mock-data";
+import { fmtDate, fmtMonth } from "@/lib/mock-data";
 
 export default function PerfilUsuario() {
   const { id } = useParams<{ id: string }>();
@@ -32,7 +32,7 @@ export default function PerfilUsuario() {
             {u.name}
           </h2>
           <p className="mt-1 text-sm text-muted">
-            {u.age} años · desde {u.since}
+            {u.age} años · desde {fmtMonth(u.since)}
           </p>
           <p className="text-sm">Objetivo: {u.goal}</p>
         </div>

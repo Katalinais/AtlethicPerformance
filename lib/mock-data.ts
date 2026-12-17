@@ -32,7 +32,7 @@ export type User = {
   id: string;
   name: string;
   goal: string;
-  since: string;
+  since: string; // fecha ISO de inicio
   age: number;
   routineId: string | null;
   lastSeen: string;
@@ -40,7 +40,7 @@ export type User = {
   measurements: Measurement[];
 };
 
-export const measurements: Measurement[] = [
+const measurements: Measurement[] = [
   {
     id: "m1",
     date: "2026-06-02",
@@ -200,7 +200,7 @@ export const routines: Routine[] = [
   },
 ];
 
-export const workoutHistory = [
+const workoutHistory = [
   {
     id: "w1",
     date: "2026-09-21",
@@ -228,7 +228,7 @@ export const currentUser: User = {
   id: "u1",
   name: "Laura Torres",
   goal: "Ganar fuerza y reducir grasa corporal",
-  since: "Junio 2026",
+  since: "2026-06-02",
   age: 29,
   routineId: "r1",
   lastSeen: "Hoy",
@@ -236,13 +236,13 @@ export const currentUser: User = {
   measurements,
 };
 
-export const users: User[] = [
+const users: User[] = [
   currentUser,
   {
     id: "u2",
     name: "Andrés Rojas",
     goal: "Hipertrofia",
-    since: "Mayo 2026",
+    since: "2026-05-12",
     age: 33,
     routineId: "r2",
     lastSeen: "Ayer",
@@ -258,7 +258,7 @@ export const users: User[] = [
     id: "u3",
     name: "Camila Pérez",
     goal: "Tonificar y resistencia",
-    since: "Agosto 2026",
+    since: "2026-08-11",
     age: 26,
     routineId: "r3",
     lastSeen: "Hace 3 días",
@@ -271,7 +271,7 @@ export const users: User[] = [
     id: "u4",
     name: "Julián Gómez",
     goal: "Preparación para media maratón",
-    since: "Julio 2026",
+    since: "2026-07-07",
     age: 38,
     routineId: null,
     lastSeen: "Hace 1 semana",
@@ -280,22 +280,6 @@ export const users: User[] = [
       .slice(2)
       .map((m, i) => ({ ...m, weight: 70 - i * 0.5, waist: 80 - i })),
   },
-];
-
-export const weekPlan = [
-  { day: "Lun", date: 21, title: "Fuerza total · Día A", done: true },
-  { day: "Mar", date: 22, title: "Descanso", done: false, rest: true },
-  {
-    day: "Mié",
-    date: 23,
-    title: "Hipertrofia · Tren superior",
-    done: false,
-    today: true,
-  },
-  { day: "Jue", date: 24, title: "Cardio + core", done: false },
-  { day: "Vie", date: 25, title: "Fuerza total · Día A", done: false },
-  { day: "Sáb", date: 26, title: "Movilidad", done: false },
-  { day: "Dom", date: 27, title: "Descanso", done: false, rest: true },
 ];
 
 export const challenge = {
@@ -310,6 +294,21 @@ export const challenge = {
     { name: "Camila P.", score: 2 },
   ],
 };
+
+// Fecha de hoy (YYYY-MM-DD) en Colombia, sin importar la zona horaria del servidor.
+export const todayISO = () =>
+  new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Bogota",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+
+export const fmtMonth = (iso: string) =>
+  new Date(iso + "T12:00:00").toLocaleDateString("es-CO", {
+    month: "long",
+    year: "numeric",
+  });
 
 export const fmtDate = (iso: string) =>
   new Date(iso + "T12:00:00").toLocaleDateString("es-CO", {
@@ -329,12 +328,13 @@ export type Session = {
   routineId: string | null;
 };
 
-// El prototipo vive en la semana del 21 al 27 de septiembre de 2026.
-export const TODAY = "2026-09-23";
+// Los datos de ejemplo se escribieron para la semana del 21 de septiembre de 2026;
+// `seedData` los corre semanas completas para que siempre caigan en la semana actual.
+const SEED_WEEK = "2026-09-21";
 export const HOURS = Array.from({ length: 15 }, (_, i) => i + 6); // 6:00 – 20:00
 export const DAY_NAMES = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
 
-export const sessions: Session[] = [
+const sessions: Session[] = [
   {
     id: "s1",
     userId: "u1",
@@ -445,3 +445,22 @@ export const fmtWeek = (start: string) => {
     ? `${a.getDate()} – ${b.getDate()} de ${m(b)}`
     : `${a.getDate()} de ${m(a)} – ${b.getDate()} de ${m(b)}`;
 };
+
+export function seedData(today: string) {
+  const offset = Math.round(
+    (Date.parse(weekStart(today)) - Date.parse(SEED_WEEK)) / 86_400_000,
+  );
+  const shift = <T extends { date: string }>(x: T): T => ({
+    ...x,
+    date: addDays(x.date, offset),
+  });
+  return {
+    users: users.map((u) => ({
+      ...u,
+      since: addDays(u.since, offset),
+      measurements: u.measurements.map(shift),
+    })),
+    sessions: sessions.map(shift),
+    workoutHistory: workoutHistory.map(shift),
+  };
+}

@@ -6,7 +6,6 @@ import { Avatar, Button, Card, PageHeader, Tag } from "@/components/ui";
 import {
   DAY_NAMES,
   HOURS,
-  TODAY,
   addDays,
   dayNum,
   fmtHour,
@@ -26,9 +25,10 @@ type Draft = {
 };
 
 export default function Agenda() {
-  const { users, routines, sessions, saveSession, removeSession } = useStore();
-  const [start, setStart] = useState(weekStart(TODAY));
-  const [day, setDay] = useState(TODAY);
+  const { today, users, routines, sessions, saveSession, removeSession } =
+    useStore();
+  const [start, setStart] = useState(weekStart(today));
+  const [day, setDay] = useState(today);
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState("");
 
@@ -42,7 +42,7 @@ export default function Agenda() {
   const go = (n: number) => {
     const next = addDays(start, n * 7);
     setStart(next);
-    setDay(next <= TODAY && TODAY < addDays(next, 7) ? TODAY : next);
+    setDay(next <= today && today < addDays(next, 7) ? today : next);
   };
 
   const open = (d: Partial<Draft> & { date: string; hour: number }) => {
@@ -92,11 +92,11 @@ export default function Agenda() {
         </button>
         <div className="text-center">
           <p className="text-sm font-semibold capitalize">{fmtWeek(start)}</p>
-          {start !== weekStart(TODAY) && (
+          {start !== weekStart(today) && (
             <button
               onClick={() => {
-                setStart(weekStart(TODAY));
-                setDay(TODAY);
+                setStart(weekStart(today));
+                setDay(today);
               }}
               className="text-xs text-brand"
             >
@@ -133,7 +133,7 @@ export default function Agenda() {
               >
                 {guidedCount(d) || "·"}
               </span>
-              {d === TODAY && (
+              {d === today && (
                 <span className="mx-auto mt-0.5 block h-1 w-1 bg-brand" />
               )}
             </button>

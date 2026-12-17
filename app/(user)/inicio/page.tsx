@@ -1,16 +1,17 @@
+"use client";
+
 import Link from "next/link";
+import { useStore } from "@/components/store";
 import { Avatar, Card, Progress, Sparkline, Stat } from "@/components/ui";
-import {
-  challenge,
-  currentUser,
-  fmtDate,
-  measurements,
-  routine,
-} from "@/lib/mock-data";
+import { challenge, currentUser, fmtDate } from "@/lib/mock-data";
 
 export default function Inicio() {
+  const { measurements, users, routines } = useStore();
+  const me = users.find((u) => u.id === currentUser.id)!;
+  const routine = routines.find((r) => r.id === me.routineId);
   const last = measurements[measurements.length - 1];
   const first = measurements[0];
+  const diff = last.weight - first.weight;
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-3">
@@ -25,9 +26,13 @@ export default function Inicio() {
 
       <Card tone="dark">
         <p className="kicker text-white/50">Próxima rutina · hoy</p>
-        <h2 className="mt-1.5 text-xl font-semibold">{routine.name}</h2>
+        <h2 className="mt-1.5 text-xl font-semibold">
+          {routine?.name ?? "Sin rutina asignada"}
+        </h2>
         <p className="text-sm text-white/60">
-          {routine.focus} · {routine.exercises.length} ejercicios · ~55 min
+          {routine
+            ? `${routine.focus} · ${routine.exercises.length} ejercicios · ~55 min`
+            : "Tu entrenador aún no te asigna una rutina"}
         </p>
         <div className="mt-4 flex items-center gap-4">
           <Link
@@ -63,7 +68,8 @@ export default function Inicio() {
             />
           </div>
           <p className="mt-3 text-xs text-ok">
-            ▼ {(first.weight - last.weight).toFixed(1)} kg desde el inicio
+            {diff > 0 ? "▲" : diff < 0 ? "▼" : "="} {Math.abs(diff).toFixed(1)}{" "}
+            kg desde el inicio
           </p>
         </Card>
       </Link>

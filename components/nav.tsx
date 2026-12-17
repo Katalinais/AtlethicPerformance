@@ -91,7 +91,7 @@ export function AppShell({
     <div className="mx-auto min-h-dvh max-w-md md:max-w-5xl md:pl-56">
       {/* Escritorio: menú lateral */}
       <aside className="fixed inset-y-0 left-0 hidden w-56 flex-col border-r border-line bg-ink-2 p-4 md:flex">
-        <Link href="/inicio" className="mb-8 flex items-center gap-3">
+        <Link href={items[0].href} className="mb-8 flex items-center gap-3">
           <Logo size={30} />
         </Link>
         <nav className="space-y-0.5">
@@ -114,7 +114,7 @@ export function AppShell({
         </Link>
       </aside>
       <div className="flex items-center justify-between px-4 pt-4 md:hidden">
-        <Link href="/inicio" className="flex items-center gap-2">
+        <Link href={items[0].href} className="flex items-center gap-2">
           <Logo size={24} />
         </Link>
         {badge && <span className="kicker">{badge}</span>}

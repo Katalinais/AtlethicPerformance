@@ -4,10 +4,13 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Field, PageHeader, Photo } from "@/components/ui";
+import { todayISO } from "@/lib/mock-data";
+import { parseDecimal } from "@/lib/parse";
 
 export default function NuevaMedida() {
   const router = useRouter();
   const { addMeasurement } = useStore();
+  const [error, setError] = useState("");
   const [photo, setPhoto] = useState<string>();
   const [v, setV] = useState({
     weight: "",
@@ -22,15 +25,23 @@ export default function NuevaMedida() {
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
-    const n = (s: string) => parseFloat(s) || 0;
+    const weight = parseDecimal(v.weight);
+    const waist = parseDecimal(v.waist);
+    const chest = parseDecimal(v.chest);
+    const hip = parseDecimal(v.hip);
+    const arm = parseDecimal(v.arm);
+    if (!weight || !waist || !chest || !hip || !arm)
+      return setError(
+        "Completa todas las medidas con números mayores que cero, por ejemplo 73,8.",
+      );
     addMeasurement({
       id: `m${Date.now()}`,
-      date: new Date().toISOString().slice(0, 10),
-      weight: n(v.weight),
-      waist: n(v.waist),
-      chest: n(v.chest),
-      hip: n(v.hip),
-      arm: n(v.arm),
+      date: todayISO(),
+      weight,
+      waist,
+      chest,
+      hip,
+      arm,
       note: v.note,
       tone: 40,
     });
@@ -118,6 +129,14 @@ export default function NuevaMedida() {
         />
       </label>
 
+      {error && (
+        <p
+          role="alert"
+          className="mt-4 border-l-2 border-l-brand bg-brand/5 p-3 text-sm text-brand"
+        >
+          {error}
+        </p>
+      )}
       <Button type="submit" className="mt-6 w-full">
         Guardar medición
       </Button>

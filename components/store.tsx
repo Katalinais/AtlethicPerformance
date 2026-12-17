@@ -2,10 +2,9 @@
 
 import { createContext, useContext, useState, type ReactNode } from "react";
 import {
-  measurements as seedMeasurements,
+  currentUser,
   routines as seedRoutines,
-  users as seedUsers,
-  sessions as seedSessions,
+  seedData,
   type Exercise,
   type Measurement,
   type Routine,
@@ -15,12 +14,15 @@ import {
 
 // Estado solo en memoria: se reinicia al recargar (prototipo, sin persistencia).
 type Store = {
+  today: string;
+  // Mediciones del cliente actual; viven en `users` para que el entrenador vea las mismas.
   measurements: Measurement[];
   addMeasurement: (m: Measurement) => void;
   routines: Routine[];
   addRoutine: (r: Routine) => void;
   users: User[];
   assign: (userId: string, routineId: string) => void;
+  workoutHistory: ReturnType<typeof seedData>["workoutHistory"];
   sessions: Session[];
   saveSession: (s: Session) => void;
   removeSession: (id: string) => void;
@@ -34,17 +36,32 @@ type Store = {
 
 const Ctx = createContext<Store | null>(null);
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [measurements, setMeasurements] = useState(seedMeasurements);
+export function StoreProvider({
+  today,
+  children,
+}: {
+  today: string;
+  children: ReactNode;
+}) {
+  const [seed] = useState(() => seedData(today));
   const [routines, setRoutines] = useState(seedRoutines);
-  const [users, setUsers] = useState(seedUsers);
-  const [sessions, setSessions] = useState(seedSessions);
+  const [users, setUsers] = useState(seed.users);
+  const [sessions, setSessions] = useState(seed.sessions);
   const [loads, setLoads] = useState<Store["loads"]>({});
   const [sets, setSets] = useState<Store["sets"]>({});
 
   const value: Store = {
-    measurements,
-    addMeasurement: (m) => setMeasurements((p) => [...p, m]),
+    today,
+    measurements: users.find((u) => u.id === currentUser.id)!.measurements,
+    addMeasurement: (m) =>
+      setUsers((p) =>
+        p.map((u) =>
+          u.id === currentUser.id
+            ? { ...u, measurements: [...u.measurements, m] }
+            : u,
+        ),
+      ),
+    workoutHistory: seed.workoutHistory,
     routines,
     addRoutine: (r) => setRoutines((p) => [...p, r]),
     users,

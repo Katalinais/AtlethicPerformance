@@ -5,7 +5,6 @@ import { useStore } from "@/components/store";
 import { Card, PageHeader, Tag } from "@/components/ui";
 import {
   DAY_NAMES,
-  TODAY,
   addDays,
   currentUser,
   dayNum,
@@ -16,8 +15,8 @@ import {
 } from "@/lib/mock-data";
 
 export default function Calendario() {
-  const { sessions, routines } = useStore();
-  const [start, setStart] = useState(weekStart(TODAY));
+  const { today, sessions, routines } = useStore();
+  const [start, setStart] = useState(weekStart(today));
   const days = weekDays(start);
   const mine = sessions
     .filter((s) => s.userId === currentUser.id && days.includes(s.date))
@@ -65,10 +64,10 @@ export default function Calendario() {
         {days.map((d, i) => (
           <div
             key={d}
-            className={`corner-cut-sm py-2 text-center ${d === TODAY ? "bg-paper text-white" : "bg-ink-2"}`}
+            className={`corner-cut-sm py-2 text-center ${d === today ? "bg-paper text-white" : "bg-ink-2"}`}
           >
             <p
-              className={`text-[10px] uppercase ${d === TODAY ? "text-white/50" : "text-muted"}`}
+              className={`text-[10px] uppercase ${d === today ? "text-white/50" : "text-muted"}`}
             >
               {DAY_NAMES[i]}
             </p>
@@ -77,7 +76,7 @@ export default function Calendario() {
               {on(d).map((s) => (
                 <i
                   key={s.id}
-                  className={`h-1 w-1 ${s.mode === "guided" ? "bg-brand" : d === TODAY ? "bg-white" : "bg-paper"}`}
+                  className={`h-1 w-1 ${s.mode === "guided" ? "bg-brand" : d === today ? "bg-white" : "bg-paper"}`}
                 />
               ))}
             </span>
@@ -121,7 +120,7 @@ export default function Calendario() {
               <Tag>
                 {s.mode === "guided" ? "Con entrenador" : "Por tu cuenta"}
               </Tag>
-              {d === TODAY && <Tag tone="brand">Hoy</Tag>}
+              {d === today && <Tag tone="brand">Hoy</Tag>}
             </Card>
           ));
         })}

@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Card, Field, PageHeader } from "@/components/ui";
+import type { Exercise } from "@/lib/mock-data";
+import { parseDecimal } from "@/lib/parse";
 
 type Row = { name: string; sets: string; reps: string; load: string };
 const blank = (): Row => ({ name: "", sets: "3", reps: "10", load: "" });
@@ -11,6 +13,7 @@ const blank = (): Row => ({ name: "", sets: "3", reps: "10", load: "" });
 export default function CrearRutina() {
   const router = useRouter();
   const { addRoutine } = useStore();
+  const [error, setError] = useState("");
   const [name, setName] = useState("");
   const [focus, setFocus] = useState("");
   const [rows, setRows] = useState<Row[]>([blank(), blank()]);
@@ -19,20 +22,34 @@ export default function CrearRutina() {
 
   function save(e: React.FormEvent) {
     e.preventDefault();
+    const filled = rows
+      .filter((r) => r.name.trim())
+      .map((r) => ({
+        name: r.name.trim(),
+        sets: parseDecimal(r.sets),
+        reps: parseDecimal(r.reps),
+        load: r.load.trim() ? parseDecimal(r.load) : 0, // vacío = peso corporal
+      }));
+    if (!filled.length) return setError("Agrega al menos un ejercicio.");
+    const exercises: Exercise[] = [];
+    // El id incluye el de la rutina: pesos y series se guardan por id de ejercicio.
+    const id = `r${Date.now()}`;
+    for (const [i, { name, sets, reps, load }] of filled.entries()) {
+      if (
+        !sets ||
+        !reps ||
+        load === null ||
+        !Number.isInteger(sets) ||
+        !Number.isInteger(reps)
+      )
+        return setError(`Revisa las series, reps y kg de "${name}".`);
+      exercises.push({ id: `${id}-${i}`, name, muscle: "—", sets, reps, load });
+    }
     addRoutine({
-      id: `r${Date.now()}`,
+      id,
       name: name || "Rutina sin nombre",
       focus: focus || "General",
-      exercises: rows
-        .filter((r) => r.name)
-        .map((r, i) => ({
-          id: `n${i}`,
-          name: r.name,
-          muscle: "—",
-          sets: +r.sets || 0,
-          reps: +r.reps || 0,
-          load: +r.load || 0,
-        })),
+      exercises,
     });
     router.push("/entrenador/asignar");
   }
@@ -113,6 +130,14 @@ export default function CrearRutina() {
       >
         + Añadir ejercicio
       </Button>
+      {error && (
+        <p
+          role="alert"
+          className="mt-3 border-l-2 border-l-brand bg-brand/5 p-3 text-sm text-brand"
+        >
+          {error}
+        </p>
+      )}
       <Button type="submit" className="mt-3 w-full">
         Guardar rutina
       </Button>

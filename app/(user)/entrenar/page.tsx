@@ -3,10 +3,17 @@
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Card, PageHeader, Progress } from "@/components/ui";
-import { currentUser, workoutHistory, fmtDate } from "@/lib/mock-data";
+import { currentUser, fmtDate } from "@/lib/mock-data";
 
 export default function Entrenar() {
-  const { sets: saved, setSets, users, routines, loadFor } = useStore();
+  const {
+    sets: saved,
+    setSets,
+    users,
+    routines,
+    loadFor,
+    workoutHistory,
+  } = useStore();
   const routine =
     routines.find(
       (r) => r.id === users.find((u) => u.id === currentUser.id)?.routineId,
@@ -151,7 +158,13 @@ export default function Entrenar() {
           </Card>
         ))}
       </div>
-      <Button onClick={() => setFinished(true)} className="mt-6 w-full">
+      <Button
+        onClick={() => {
+          setSets({}); // el próximo entrenamiento empieza en blanco
+          setFinished(true);
+        }}
+        className="mt-6 w-full"
+      >
         Finalizar entrenamiento
       </Button>
     </div>

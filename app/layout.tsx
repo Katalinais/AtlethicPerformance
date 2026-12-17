@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Inter } from "next/font/google";
+import { connection } from "next/server";
 import "./globals.css";
 import { StoreProvider } from "@/components/store";
+import { todayISO } from "@/lib/mock-data";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const barlow = Barlow_Condensed({
@@ -21,14 +23,16 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // Se renderiza por petición: si no, "hoy" quedaría congelado en la fecha del build.
+  await connection();
   return (
     <html
       lang="es"
       className={`${inter.variable} ${barlow.variable} h-full antialiased`}
     >
       <body className="min-h-full">
-        <StoreProvider>{children}</StoreProvider>
+        <StoreProvider today={todayISO()}>{children}</StoreProvider>
       </body>
     </html>
   );
