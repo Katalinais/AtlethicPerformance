@@ -10,7 +10,7 @@ import {
   type Routine,
   type Session,
   type User,
-} from "@/lib/mock-data";
+} from "@/lib/mock/data";
 
 // Estado solo en memoria: se reinicia al recargar (prototipo, sin persistencia).
 type Store = {

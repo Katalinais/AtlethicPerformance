@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Field, PageHeader, Photo } from "@/components/ui";
-import { todayISO } from "@/lib/mock-data";
+import { todayISO } from "@/lib/mock/data";
 import { parseDecimal } from "@/lib/parse";
 
 export default function NuevaMedida() {

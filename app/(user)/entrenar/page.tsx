@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Card, PageHeader, Progress } from "@/components/ui";
-import { currentUser, fmtDate } from "@/lib/mock-data";
+import { currentUser, fmtDate } from "@/lib/mock/data";
 
 export default function Entrenar() {
   const {

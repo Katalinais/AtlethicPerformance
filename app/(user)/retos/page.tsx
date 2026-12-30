@@ -1,5 +1,5 @@
 import { Avatar, Card, PageHeader, Progress } from "@/components/ui";
-import { challenge } from "@/lib/mock-data";
+import { challenge } from "@/lib/mock/data";
 
 export default function Retos() {
   const pct = (challenge.done / challenge.total) * 100;

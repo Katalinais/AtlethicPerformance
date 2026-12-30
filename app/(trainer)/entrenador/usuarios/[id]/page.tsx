@@ -11,7 +11,7 @@ import {
   Sparkline,
   Stat,
 } from "@/components/ui";
-import { fmtDate, fmtMonth, fmtShortDate } from "@/lib/mock-data";
+import { fmtDate, fmtMonth, fmtShortDate } from "@/lib/mock/data";
 
 export default function PerfilUsuario() {
   const { id } = useParams<{ id: string }>();

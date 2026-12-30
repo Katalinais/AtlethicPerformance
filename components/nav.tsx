@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
+import { disabledRoutes } from "@/lib/features";
 import { Avatar, Logo } from "./ui";
 
 // `profile`: en el celular va en el menú de perfil, no en la barra inferior.
@@ -90,8 +91,9 @@ export function AppShell({
     h === "/entrenador"
       ? path === h || path.startsWith("/entrenador/usuarios")
       : path === h || path.startsWith(h + "/");
-  const tabs = items.filter((i) => !i.profile);
-  const profileItems = items.filter((i) => i.profile);
+  const enabled = items.filter((i) => !disabledRoutes.includes(i.href));
+  const tabs = enabled.filter((i) => !i.profile);
+  const profileItems = enabled.filter((i) => i.profile);
 
   useEffect(() => {
     if (!menu) return;
@@ -108,7 +110,7 @@ export function AppShell({
           <Logo size={30} />
         </Link>
         <nav className="space-y-0.5">
-          {items.map((i) => (
+          {enabled.map((i) => (
             <Link
               key={i.href}
               href={i.href}

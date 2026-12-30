@@ -13,7 +13,7 @@ import {
   weekDays,
   weekStart,
   type Session,
-} from "@/lib/mock-data";
+} from "@/lib/mock/data";
 
 type Draft = {
   id?: string;

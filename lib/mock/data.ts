@@ -1,4 +1,6 @@
 // Datos de ejemplo: nada de esto se guarda; todo vive en el código.
+// TEMPORAL: se retira pantalla por pantalla a medida que cada bloque conecta
+// Supabase (ver docs/auditoria-interfaz.md). No agregar dependencias nuevas aquí.
 
 export type Measurement = {
   id: string;

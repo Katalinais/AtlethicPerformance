@@ -12,7 +12,7 @@ import {
   fmtWeek,
   weekDays,
   weekStart,
-} from "@/lib/mock-data";
+} from "@/lib/mock/data";
 
 export default function Calendario() {
   const { today, sessions, routines } = useStore();
