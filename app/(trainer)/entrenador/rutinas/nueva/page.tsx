@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Card, Field, PageHeader } from "@/components/ui";
-import type { Exercise } from "@/lib/mock-data";
+import type { Exercise } from "@/lib/mock/data";
 import { parseDecimal } from "@/lib/parse";
 
 type Row = { name: string; sets: string; reps: string; load: string };

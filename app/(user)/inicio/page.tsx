@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useStore } from "@/components/store";
 import { Avatar, Card, Progress, Sparkline, Stat } from "@/components/ui";
-import { challenge, currentUser, fmtDate } from "@/lib/mock-data";
+import { features } from "@/lib/features";
+import { challenge, currentUser, fmtDate } from "@/lib/mock/data";
 
 export default function Inicio() {
   const { measurements, users, routines } = useStore();
@@ -75,24 +76,26 @@ export default function Inicio() {
           </Card>
         </Link>
 
-        <Link href="/retos" className="block">
-          <Card className="h-full">
-            <div className="mb-2 flex items-center justify-between">
-              <h3 className="text-[15px] font-semibold">Reto activo</h3>
-              <span className="text-xs text-muted">
-                Termina en {challenge.endsIn}
-              </span>
-            </div>
-            <p className="text-sm text-muted">{challenge.title}</p>
-            <Progress
-              value={(challenge.done / challenge.total) * 100}
-              className="mt-3"
-            />
-            <p className="mt-1.5 text-xs text-muted">
-              {challenge.done} de {challenge.total} sesiones
-            </p>
-          </Card>
-        </Link>
+        {features.challenges && (
+          <Link href="/retos" className="block">
+            <Card className="h-full">
+              <div className="mb-2 flex items-center justify-between">
+                <h3 className="text-[15px] font-semibold">Reto activo</h3>
+                <span className="text-xs text-muted">
+                  Termina en {challenge.endsIn}
+                </span>
+              </div>
+              <p className="text-sm text-muted">{challenge.title}</p>
+              <Progress
+                value={(challenge.done / challenge.total) * 100}
+                className="mt-3"
+              />
+              <p className="mt-1.5 text-xs text-muted">
+                {challenge.done} de {challenge.total} sesiones
+              </p>
+            </Card>
+          </Link>
+        )}
       </div>
     </div>
   );

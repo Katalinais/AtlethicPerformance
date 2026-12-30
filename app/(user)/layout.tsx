@@ -1,6 +1,6 @@
 "use client";
 import { AppShell, userItems } from "@/components/nav";
-import { currentUser } from "@/lib/mock-data";
+import { currentUser } from "@/lib/mock/data";
 
 export default function UserLayout({
   children,

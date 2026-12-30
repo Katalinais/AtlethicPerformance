@@ -3,7 +3,7 @@ import { Barlow_Condensed, Inter } from "next/font/google";
 import { connection } from "next/server";
 import "./globals.css";
 import { StoreProvider } from "@/components/store";
-import { todayISO } from "@/lib/mock-data";
+import { todayISO } from "@/lib/mock/data";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 const barlow = Barlow_Condensed({

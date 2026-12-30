@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useStore } from "@/components/store";
 import { Button, Card, PageHeader, Photo, Sparkline } from "@/components/ui";
-import { fmtDate } from "@/lib/mock-data";
+import { fmtDate } from "@/lib/mock/data";
 
 export default function Historial() {
   const { measurements } = useStore();

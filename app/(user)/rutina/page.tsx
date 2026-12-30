@@ -2,7 +2,7 @@
 
 import { useStore } from "@/components/store";
 import { Button, Card, PageHeader } from "@/components/ui";
-import { currentUser } from "@/lib/mock-data";
+import { currentUser } from "@/lib/mock/data";
 
 export default function Rutina() {
   const { users, routines, loadFor } = useStore();
